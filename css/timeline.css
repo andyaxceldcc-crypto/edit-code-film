@@ -1,0 +1,365 @@
+/* ==========================================
+   FILMORACPP - TIMELINE COMPONENT STYLES (timeline.css)
+   ========================================== */
+
+.timeline-container {
+    background-color: var(--bg-dark);
+    border-top: 1px solid var(--border-color);
+    display: grid;
+    grid-template-rows: 32px 36px 1fr; /* Toolbar, Ruler, Tracks Area */
+    grid-template-columns: 180px 1fr; /* Left Tracks Headers, Right Scrollable Timeline */
+    height: 100%;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 1. Timeline Toolbar (Top row across both columns) */
+.timeline-toolbar {
+    grid-row: 1;
+    grid-column: 1 / span 2;
+    background-color: var(--bg-deep);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+}
+
+.timeline-tools-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-tool {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.btn-tool:hover {
+    color: var(--text-main);
+    background-color: var(--bg-panel);
+}
+
+.btn-tool.active {
+    color: var(--primary);
+    background-color: var(--bg-panel-hover);
+}
+
+.timeline-tools-divider {
+    width: 1px;
+    height: 16px;
+    background-color: var(--border-color);
+}
+
+.timeline-tools-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.zoom-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.zoom-slider {
+    width: 80px;
+    height: 3px;
+    background: var(--bg-panel);
+    border-radius: 2px;
+    outline: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+.zoom-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 10px;
+    height: 10px;
+    background: var(--primary);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 5px var(--primary);
+}
+
+/* 2. Timeline Ruler (Row 2, Column 2) */
+.timeline-track-headers-ruler {
+    grid-row: 2;
+    grid-column: 1;
+    background-color: var(--bg-deep);
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+}
+
+.timeline-ruler {
+    grid-row: 2;
+    grid-column: 2;
+    background-color: var(--bg-deep);
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+    cursor: ew-resize;
+}
+
+.ruler-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* 3. Track Headers List (Row 3, Column 1) */
+.track-headers-list {
+    grid-row: 3;
+    grid-column: 1;
+    background-color: var(--bg-dark);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow-y: hidden;
+}
+
+.track-header {
+    height: 48px;
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.track-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.track-info i {
+    width: 14px;
+}
+
+.track-info-headers { color: var(--primary); }
+.track-info-classes { color: var(--accent-purple); }
+.track-info-logic { color: var(--secondary); }
+.track-info-main { color: var(--accent); }
+
+.track-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-track-action {
+    background: transparent;
+    border: none;
+    color: var(--text-dark);
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: color 0.2s ease;
+}
+
+.btn-track-action:hover {
+    color: var(--text-muted);
+}
+
+.btn-track-action.active {
+    color: var(--primary);
+}
+
+/* 4. Tracks Scroll Area (Row 3, Column 2) */
+.tracks-scroll-area {
+    grid-row: 3;
+    grid-column: 2;
+    background-color: #0c0c0e;
+    overflow: auto;
+    position: relative;
+}
+
+.tracks-grid {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 3000px; /* Expands horizontally with zoom */
+    height: 100%;
+}
+
+/* Grid overlay background */
+.tracks-grid-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    background-size: 50px 100%; /* Adapts to zoom in JS */
+    z-index: 1;
+}
+
+/* Individual track container in right area */
+.timeline-track {
+    height: 48px;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    z-index: 2;
+}
+
+.timeline-track.drag-over {
+    background-color: rgba(0, 245, 212, 0.03);
+}
+
+/* Visual timeline playhead scrubber bar */
+.timeline-playhead {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--primary);
+    box-shadow: 0 0 10px var(--primary);
+    z-index: 99;
+    pointer-events: none;
+    transform: translateX(-50%);
+}
+
+.timeline-playhead-cap {
+    width: 14px;
+    height: 14px;
+    background-color: var(--primary);
+    border-radius: 50%;
+    position: absolute;
+    top: -7px;
+    left: -6px;
+    box-shadow: 0 0 8px var(--primary);
+    cursor: grab;
+}
+
+/* 5. Draggable Code Clips */
+.timeline-clip {
+    position: absolute;
+    height: 38px;
+    background: linear-gradient(135deg, var(--bg-panel-light), #1a1a24);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    color: var(--text-main);
+    font-size: 0.72rem;
+    font-family: var(--font-code);
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    overflow: hidden;
+}
+
+.timeline-clip:hover {
+    border-color: rgba(255,255,255,0.25);
+}
+
+.timeline-clip.selected {
+    border-color: var(--primary);
+    box-shadow: 0 0 12px rgba(0, 245, 212, 0.25);
+    background: linear-gradient(135deg, rgba(0, 245, 212, 0.08), #1e2928);
+}
+
+.clip-title-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+}
+
+.clip-icon {
+    font-size: 0.75rem;
+}
+
+.track-headers-clip { color: var(--primary); }
+.track-classes-clip { color: var(--accent-purple); }
+.track-logic-clip { color: var(--secondary); }
+.track-main-clip { color: var(--accent); }
+
+/* Clip Resizing Handles */
+.clip-resize-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    cursor: ew-resize;
+    z-index: 5;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.clip-resize-handle-left {
+    left: 0;
+    border-radius: 6px 0 0 6px;
+}
+
+.clip-resize-handle-right {
+    right: 0;
+    border-radius: 0 6px 6px 0;
+}
+
+.clip-resize-handle:hover {
+    background: rgba(0, 245, 212, 0.4);
+}
+
+/* 6. Empty Timeline Helper Notice */
+.empty-timeline-notice {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-dark);
+    text-align: center;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.empty-timeline-notice i {
+    font-size: 2rem;
+    opacity: 0.3;
+    animation: bounceSlow 3s infinite ease-in-out;
+}
+
+.empty-timeline-notice p {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+@keyframes bounceSlow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}

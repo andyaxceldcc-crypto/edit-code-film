@@ -1,0 +1,161 @@
+/* ==========================================
+   FILMORACPP - SYSTEM DESIGN TOKENS (theme.css)
+   ========================================== */
+
+:root {
+    /* Harmony Palette: Deep Cinematic Charcoal & Vibrant Cyan/Emerald */
+    --bg-deep: #0b0b0d;
+    --bg-dark: #0f0f12;
+    --bg-panel: #16161a;
+    --bg-panel-hover: #1f1f25;
+    --bg-panel-light: #25252e;
+    
+    --border-color: rgba(255, 255, 255, 0.06);
+    --border-color-focus: rgba(0, 245, 212, 0.4);
+    
+    /* Brand Colors */
+    --primary: #00f5d4;         /* Neon Cyan/Teal (Filmora style action color) */
+    --primary-glow: rgba(0, 245, 212, 0.35);
+    --secondary: #00bbf9;       /* Bright Blue */
+    --accent: #f15bb5;          /* Neon Pink (for errors/alerts) */
+    --accent-yellow: #fee440;   /* Warning/Highlight */
+    --accent-purple: #9b5de5;   /* Variables/Classes track */
+    
+    /* Text Colors */
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --text-dark: #6b7280;
+    
+    /* Typography */
+    --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-code: 'Fira Code', 'Courier New', Courier, monospace;
+    
+    /* Shadows & Glassmorphism */
+    --shadow-main: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --glass-bg: rgba(22, 22, 26, 0.7);
+    --glass-blur: blur(16px);
+}
+
+/* Base Styles & Custom Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-deep);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--bg-panel-light);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+/* Global Utility Animations */
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 8px var(--primary-glow);
+    }
+    50% {
+        box-shadow: 0 0 16px var(--primary-glow), 0 0 24px rgba(0, 245, 212, 0.1);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes rotateLoader {
+    to { transform: rotate(360deg); }
+}
+
+/* Loading Screen Styles */
+.loading-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg-deep);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loader-logo {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    letter-spacing: -0.05em;
+}
+
+.loader-icon {
+    color: var(--primary);
+    animation: rotateLoader 2s linear infinite;
+}
+
+.loader-logo .highlight {
+    color: var(--primary);
+    text-shadow: 0 0 10px var(--primary-glow);
+}
+
+.loader-bar {
+    width: 250px;
+    height: 4px;
+    background: var(--bg-panel);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.loader-progress {
+    width: 30%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 2px;
+    animation: progressAnim 2.5s infinite ease-in-out;
+}
+
+@keyframes progressAnim {
+    0% { left: -30%; width: 30%; }
+    50% { left: 100%; width: 50%; }
+    100% { left: 100%; width: 30%; }
+}
+
+.loader-text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 400;
+}
